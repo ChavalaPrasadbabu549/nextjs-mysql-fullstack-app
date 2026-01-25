@@ -23,6 +23,7 @@ export const verifyOtp = (phone: string, enteredOtp: string) => {
         return false;
     }
 
+
     if (record.otp !== enteredOtp) return false;
 
     const data = record.data;
