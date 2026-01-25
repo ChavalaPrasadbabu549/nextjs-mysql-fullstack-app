@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import Admin from "../model/adminSchema";
+import Admin from "../model/admin";
 import { hash } from "../utils/crypto";
 import generateToken from "../utils/generateToken";
 
@@ -22,6 +22,18 @@ export async function signUp(req: Request, res: Response) {
         console.error(error);
         return res.status(500).json({ success: false, code: 500, message: error.message });
     }
+
+    // #swagger.tags = ['Admin']
+    // #swagger.summary = 'Register a new admin'
+    // #swagger.consumes = ['application/json']
+    // #swagger.autoBody = false
+    /* #swagger.parameters['body'] = {
+        in: 'body',
+        required: true,
+        schema: {
+            $ref: '#/definitions/SignUpAdmin'
+        }
+    } */
 }
 
 export async function signIn(req: Request, res: Response) {
@@ -32,7 +44,7 @@ export async function signIn(req: Request, res: Response) {
             return res.status(400).json({ success: false, code: 400, message: "Email and password are required" });
 
         const admin = await Admin.findOne({ where: { email } });
-        if (!admin) return res.status(404).json({ success: false, code: 404, message: "Invalid email or password" });
+        if (!admin) return res.status(400).json({ success: false, code: 400, message: "user not found" });
 
         const status = admin.get('status') as boolean;
         if (!status)
@@ -65,6 +77,18 @@ export async function signIn(req: Request, res: Response) {
         console.error(error);
         return res.status(500).json({ success: false, code: 500, message: error.message });
     }
+
+    // #swagger.tags = ['Admin']
+    // #swagger.summary = 'Login as admin'
+    // #swagger.consumes = ['application/json']
+    // #swagger.autoBody = false
+    /* #swagger.parameters['body'] = {
+        in: 'body',
+        required: true,
+        schema: {
+            $ref: '#/definitions/SignInAdmin'
+        }
+    } */
 }
 
 export async function getAdminById(req: Request, res: Response) {
@@ -76,6 +100,16 @@ export async function getAdminById(req: Request, res: Response) {
     } catch (error: any) {
         return res.status(500).json({ success: false, code: 500, message: error.message });
     }
+
+    // #swagger.tags = ['Admin']
+    // #swagger.summary = 'Get admin by ID'
+    // #swagger.consumes = ['application/json']
+    // #swagger.autoBody = false
+    /* #swagger.parameters['id'] = {
+        in: 'path',
+        required: true,
+        type: 'string'
+    } */
 }
 
 export async function updateAdmin(req: Request, res: Response) {
@@ -92,6 +126,23 @@ export async function updateAdmin(req: Request, res: Response) {
     } catch (error: any) {
         return res.status(500).json({ success: false, code: 500, message: error.message });
     }
+
+    // #swagger.tags = ['Admin']
+    // #swagger.summary = 'Update admin'
+    // #swagger.consumes = ['application/json']
+    // #swagger.autoBody = false
+    /* #swagger.parameters['id'] = {
+        in: 'path',
+        required: true,
+        type: 'string'
+    } */
+    /* #swagger.parameters['body'] = {
+        in: 'body',
+        required: true,
+        schema: {
+            $ref: '#/definitions/UpdateAdmin'
+        }
+    } */
 }
 
 export async function deleteAdmin(req: Request, res: Response) {
@@ -103,6 +154,16 @@ export async function deleteAdmin(req: Request, res: Response) {
     } catch (error: any) {
         return res.status(500).json({ success: false, code: 500, message: error.message });
     }
+
+    // #swagger.tags = ['Admin']
+    // #swagger.summary = 'Delete admin'
+    // #swagger.consumes = ['application/json']
+    // #swagger.autoBody = false
+    /* #swagger.parameters['id'] = {
+        in: 'path',
+        required: true,
+        type: 'string'
+    } */
 }
 
 export async function changeStatus(req: Request, res: Response) {
@@ -125,5 +186,15 @@ export async function changeStatus(req: Request, res: Response) {
     } catch (error: any) {
         return res.status(500).json({ success: false, code: 500, message: error.message });
     }
+
+    // #swagger.tags = ['Admin']
+    // #swagger.summary = 'Change admin status'
+    // #swagger.consumes = ['application/json']
+    // #swagger.autoBody = false
+    /* #swagger.parameters['id'] = {
+        in: 'path',
+        required: true,
+        type: 'string'
+    } */
 }
 

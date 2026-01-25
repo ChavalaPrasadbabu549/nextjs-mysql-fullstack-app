@@ -1,22 +1,26 @@
-import sequelize from "../config/db";
 import { DataTypes } from "sequelize";
+import sequelize from "../config/db";
 
-
-const Admin = sequelize.define('admins', {
+const Customer = sequelize.define("customer", {
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true
     },
-    name: {
+    image: {
         type: DataTypes.STRING,
         allowNull: false,
-        field: 'name'
+        field: 'image'
     },
-    role: {
-        type: DataTypes.ENUM('Admin', 'SuperAdmin', 'User'),
+    firstName: {
+        type: DataTypes.STRING,
         allowNull: false,
-        field: 'role'
+        field: 'first_name'
+    },
+    lastName: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        field: 'last_name'
     },
     email: {
         type: DataTypes.STRING,
@@ -24,10 +28,15 @@ const Admin = sequelize.define('admins', {
         unique: true,
         field: 'email'
     },
-    password: {
+    phone: {
         type: DataTypes.STRING,
         allowNull: false,
-        field: 'password'
+        field: 'phone'
+    },
+    gender: {
+        type: DataTypes.ENUM('Male', 'Female', 'Other'),
+        allowNull: false,
+        field: 'gender'
     },
     status: {
         type: DataTypes.BOOLEAN,
@@ -39,6 +48,7 @@ const Admin = sequelize.define('admins', {
     timestamps: true,
     underscored: true,
     freezeTableName: true,
-})
+});
 
-export default Admin;
+export default Customer;
+
